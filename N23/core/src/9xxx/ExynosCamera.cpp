@@ -4995,7 +4995,10 @@ status_t ExynosCamera::m_popServiceRequest(ExynosCameraRequestSP_dptr_t request)
         CLOGE("createRequest failed ");
         ret = INVALID_OPERATION;
     }
-    m_captureResultDoneCondition.signal();
+    {
+        Mutex::Autolock lock(m_captureResultDoneLock);
+        m_captureResultDoneCondition.signal();
+    }
     return ret;
 }
 

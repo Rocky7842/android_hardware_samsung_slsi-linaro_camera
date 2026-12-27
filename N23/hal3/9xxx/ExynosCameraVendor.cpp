@@ -1468,7 +1468,10 @@ status_t ExynosCamera::flush()
         }
     }
 
-    m_captureResultDoneCondition.signal();
+    {
+        Mutex::Autolock lock(m_captureResultDoneLock);
+        m_captureResultDoneCondition.signal();
+    }
 
 #ifdef USES_SENSOR_LISTENER
     if (m_sensorListenerThread != NULL) {
@@ -3851,8 +3854,8 @@ status_t ExynosCamera::processCaptureRequest(camera3_capture_request *request)
                 SENSOR_REQUEST_DELAY);
     }
 
-    if ((maxFps / MULTI_BUFFER_BASE_FPS) > 1)
-        requiredRequestCount *= (maxFps / MULTI_BUFFER_BASE_FPS);
+    if (maxFps > MULTI_BUFFER_BASE_FPS)
+        requiredRequestCount *= (maxFps / 30);
 
     TIME_LOGGER_UPDATE(m_cameraId, request->frame_number, 0, DURATION, BLOCK_PROCESS_CAPTURE_REQUEST, true);
 
@@ -3863,16 +3866,15 @@ status_t ExynosCamera::processCaptureRequest(camera3_capture_request *request)
             m_requestMgr->getRunningRequestCount(),
             m_getState());
 
-    while ((int)(request->frame_number - m_firstRequestFrameNumber) > initialRequestCount
-            && m_requestMgr->getServiceRequestCount() > requiredRequestCount
-            && m_getState() != EXYNOS_CAMERA_STATE_FLUSH) {
-        status_t waitRet = NO_ERROR;
-        m_captureResultDoneLock.lock();
-        waitRet = m_captureResultDoneCondition.waitRelative(m_captureResultDoneLock, timeOutNs);
-        if (waitRet == TIMED_OUT)
-            CLOGV("Time out (m_processList:%zu / totalRequestCnt:%d)",
-                    m_processList.size(), m_requestMgr->getAllRequestCount());
-        m_captureResultDoneLock.unlock();
+    if ((int)(request->frame_number - m_firstRequestFrameNumber) > initialRequestCount) {
+        Mutex::Autolock lock(m_captureResultDoneLock);
+        while (m_requestMgr->getServiceRequestCount() > requiredRequestCount
+                && m_getState() != EXYNOS_CAMERA_STATE_FLUSH) {
+            status_t waitRet = m_captureResultDoneCondition.waitRelative(m_captureResultDoneLock, timeOutNs);
+            if (waitRet == TIMED_OUT)
+                CLOGV("Time out (m_processList:%zu / totalRequestCnt:%d)",
+                        m_processList.size(), m_requestMgr->getAllRequestCount());
+        }
     }
 
     TIME_LOGGER_UPDATE(m_cameraId, request->frame_number, 0, DURATION, BLOCK_PROCESS_CAPTURE_REQUEST, false);
