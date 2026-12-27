@@ -5127,7 +5127,8 @@ status_t ExynosCameraMetadataConverter::m_createScalerAvailableStreamConfigurati
     streamConfigSize += (jpegSizeListLength * 4) * (ARRAY_LENGTH(STALL_FORMATS));
     /* RAW output stream configuration list size */
     if (isSupportRaw == true) {
-        streamConfigSize += (1 * 4) * (ARRAY_LENGTH(RAW_FORMATS));
+        int rawCount = (rawOutputSizeList != NULL && rawOutputSizeListLength > 0) ? rawOutputSizeListLength : 1;
+        streamConfigSize += (rawCount * 4) * (ARRAY_LENGTH(RAW_FORMATS));
     }
     /* ZSL input stream configuration list size */
     if (isSupportPrivReprocessing == true) {
@@ -5183,11 +5184,19 @@ status_t ExynosCameraMetadataConverter::m_createScalerAvailableStreamConfigurati
     /* RAW output stream supported size list */
     if (isSupportRaw == true) {
         for (size_t i = 0; i < ARRAY_LENGTH(RAW_FORMATS); i++) {
-            for (int j = 0; j < rawOutputSizeListLength; j++) {
+            if (rawOutputSizeList != NULL && rawOutputSizeListLength > 0) {
+                for (int j = 0; j < rawOutputSizeListLength; j++) {
+                    /* Add sensor raw output size */
+                    streamConfigs->add(RAW_FORMATS[i]);
+                    streamConfigs->add(rawOutputSizeList[j][0]);
+                    streamConfigs->add(rawOutputSizeList[j][1]);
+                    streamConfigs->add(ANDROID_SCALER_AVAILABLE_STREAM_CONFIGURATIONS_OUTPUT);
+                }
+            } else {
                 /* Add sensor max size */
                 streamConfigs->add(RAW_FORMATS[i]);
-                streamConfigs->add(rawOutputSizeList[j][0]);
-                streamConfigs->add(rawOutputSizeList[j][1]);
+                streamConfigs->add(sensorStaticInfo->maxSensorW);
+                streamConfigs->add(sensorStaticInfo->maxSensorH);
                 streamConfigs->add(ANDROID_SCALER_AVAILABLE_STREAM_CONFIGURATIONS_OUTPUT);
             }
         }
