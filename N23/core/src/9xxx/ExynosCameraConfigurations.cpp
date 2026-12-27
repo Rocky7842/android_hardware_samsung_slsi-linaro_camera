@@ -331,12 +331,8 @@ void ExynosCameraConfigurations::getPreviewFpsRange(uint32_t *min, uint32_t *max
     *max = m_maxFps;
 }
 
-status_t ExynosCameraConfigurations::m_adjustPreviewFpsRange(__unused uint32_t &newMinFps, uint32_t &newMaxFps)
+status_t ExynosCameraConfigurations::m_adjustPreviewFpsRange(uint32_t &newMinFps, uint32_t &newMaxFps)
 {
-#ifndef USE_LIMITATION_FOR_THIRD_PARTY
-    UNUSED_VARIABLE(newMinFps);
-#endif
-
     bool flagSpecialMode = false;
 
     if (getMode(CONFIGURATION_PIP_MODE) == true) {
@@ -347,6 +343,20 @@ status_t ExynosCameraConfigurations::m_adjustPreviewFpsRange(__unused uint32_t &
     if (getMode(CONFIGURATION_PIP_RECORDING_MODE) == true) {
         flagSpecialMode = true;
         CLOGV("PIPRecordingHint(true), newMaxFps=%d", newMaxFps);
+    }
+
+    int highSpeedMode = getModeValue(CONFIGURATION_HIGHSPEED_MODE);
+    if (highSpeedMode < CONFIG_MODE::HIGHSPEED_120 && newMaxFps > 60) {
+        uint32_t clampedMaxFps = (highSpeedMode == CONFIG_MODE::HIGHSPEED_60) ? 60 : 30;
+        uint32_t clampedMinFps = (newMinFps > clampedMaxFps) ? clampedMaxFps : newMinFps;
+
+        if (m_minFps != clampedMinFps || m_maxFps != clampedMaxFps) {
+            CLOGW("Unsupported high-speed fps(%u-%u) in configMode(%d), clamp to (%u-%u)",
+                    newMinFps, newMaxFps, highSpeedMode, clampedMinFps, clampedMaxFps);
+        }
+
+        newMinFps = clampedMinFps;
+        newMaxFps = clampedMaxFps;
     }
 
     return NO_ERROR;
