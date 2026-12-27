@@ -3851,8 +3851,8 @@ status_t ExynosCamera::processCaptureRequest(camera3_capture_request *request)
                 SENSOR_REQUEST_DELAY);
     }
 
-	if ((minFps / MULTI_BUFFER_BASE_FPS) > 1)
-        requiredRequestCount *= (minFps / MULTI_BUFFER_BASE_FPS);
+    if ((maxFps / MULTI_BUFFER_BASE_FPS) > 1)
+        requiredRequestCount *= (maxFps / MULTI_BUFFER_BASE_FPS);
 
     TIME_LOGGER_UPDATE(m_cameraId, request->frame_number, 0, DURATION, BLOCK_PROCESS_CAPTURE_REQUEST, true);
 
