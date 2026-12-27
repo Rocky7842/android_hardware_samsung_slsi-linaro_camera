@@ -338,7 +338,7 @@ static int VIDEO_SIZE_LUT_120FPS_HIGH_SPEED_2L4[][SIZE_OF_LUT] =
      (2016 + 0) ,(1134 + 0) ,   /* [sensor ] */
       2016      , 1134      ,   /* [bns    ] */
       2016      , 1134      ,   /* [bcrop  ] */
-      1280      ,  720      ,   /* [bds    ] */
+      2016      , 1134      ,   /* [bds    ] */
       1280      ,  720      ,   /* [target ] */
     },
     /* HD_120 4:3 (Single) */
@@ -712,6 +712,7 @@ static int SAK2L4_HIDDEN_PICTURE_SIZE_LIST[][SIZE_OF_RESOLUTION] =
 static int SAK2L4_HIGH_SPEED_VIDEO_LIST[][SIZE_OF_RESOLUTION] =
 {
     { 1920,  1080, 240, SIZE_RATIO_16_9},
+    { 1920,  1080, 120, SIZE_RATIO_16_9},
     { 1280,   720, 240, SIZE_RATIO_16_9},
     { 1280,   720, 120, SIZE_RATIO_16_9},
 };
@@ -764,6 +765,7 @@ static int SAK2L4_AVAILABLE_VIDEO_LIST[][7] =
 static int SAK2L4_AVAILABLE_HIGH_SPEED_VIDEO_LIST[][5] =
 {
     { 1920, 1080, 240000, 240000, 0},
+    { 1920, 1080, 120000, 120000, 0},
     { 1280,  720, 240000, 240000, 0},
     { 1280,  720, 120000, 120000, 0},
 };
