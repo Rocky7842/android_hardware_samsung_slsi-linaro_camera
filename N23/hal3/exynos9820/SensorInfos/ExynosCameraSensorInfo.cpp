@@ -462,7 +462,8 @@ ExynosCameraSensor2L3::ExynosCameraSensor2L3(int sensorId) : ExynosCameraSensor2
 ExynosCameraSensor3J1::ExynosCameraSensor3J1(int sensorId) : ExynosCameraSensor3J1Base(sensorId)
 {
     /* Use ExynosCameraSensor3J1Base Constructor */
-    supportedCapabilities |= (CAPABILITIES_BURST_CAPTURE | CAPABILITIES_PRIVATE_REPROCESSING);
+    supportedCapabilities |= (CAPABILITIES_BURST_CAPTURE | CAPABILITIES_PRIVATE_REPROCESSING |
+                              CAPABILITIES_CONSTRAINED_HIGH_SPEED_VIDEO);
     supportedHwLevel = ANDROID_INFO_SUPPORTED_HARDWARE_LEVEL_FULL;
 #ifdef USE_BEYONDLTE_LENSES
     setLensInfo(this, 1.9f, 3.3f, 25, 4.451f, 3.338f);

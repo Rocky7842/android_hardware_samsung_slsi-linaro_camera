@@ -2869,8 +2869,9 @@ ExynosCameraSensor3J1Base::ExynosCameraSensor3J1Base(__unused int sensorId) : Ex
     videoSizeLutMax             = sizeof(VIDEO_SIZE_LUT_3J1)                     / (sizeof(int) * SIZE_OF_LUT);
     videoSizeLutHighSpeed60Max  = sizeof(VIDEO_SIZE_LUT_60FPS_HIGH_SPEED_3J1)    / (sizeof(int) * SIZE_OF_LUT);
     videoSizeLutHighSpeed120Max = sizeof(VIDEO_SIZE_LUT_120FPS_HIGH_SPEED_3J1)   / (sizeof(int) * SIZE_OF_LUT);
+    videoSizeLutHighSpeed240Max = sizeof(VIDEO_SIZE_LUT_240FPS_HIGH_SPEED_3J1)   / (sizeof(int) * SIZE_OF_LUT);
     vtcallSizeLutMax            = sizeof(VTCALL_SIZE_LUT_3J1)                    / (sizeof(int) * SIZE_OF_LUT);
-    fastAeStableLutMax          = sizeof(VIDEO_SIZE_LUT_120FPS_HIGH_SPEED_3J1)   / (sizeof(int) * SIZE_OF_LUT);
+    fastAeStableLutMax          = sizeof(FAST_AE_STABLE_SIZE_LUT_3J1)            / (sizeof(int) * SIZE_OF_LUT);
 
     previewSizeLut              = PREVIEW_SIZE_LUT_3J1;
     previewFullSizeLut          = PREVIEW_FULL_SIZE_LUT_3J1;
@@ -2880,8 +2881,9 @@ ExynosCameraSensor3J1Base::ExynosCameraSensor3J1Base(__unused int sensorId) : Ex
     videoSizeLut                = VIDEO_SIZE_LUT_3J1;
     videoSizeLutHighSpeed60     = VIDEO_SIZE_LUT_60FPS_HIGH_SPEED_3J1;
     videoSizeLutHighSpeed120    = VIDEO_SIZE_LUT_120FPS_HIGH_SPEED_3J1;
+    videoSizeLutHighSpeed240    = VIDEO_SIZE_LUT_240FPS_HIGH_SPEED_3J1;
     vtcallSizeLut               = VTCALL_SIZE_LUT_3J1;
-    fastAeStableLut             = VIDEO_SIZE_LUT_120FPS_HIGH_SPEED_3J1;
+    fastAeStableLut             = FAST_AE_STABLE_SIZE_LUT_3J1;
 
     /* Set the max of size/fps lists */
     yuvListMax                  = sizeof(S5K3J1_YUV_LIST)                           / (sizeof(int) * SIZE_OF_RESOLUTION);

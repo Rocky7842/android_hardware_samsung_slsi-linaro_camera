@@ -346,7 +346,39 @@ static int VIDEO_SIZE_LUT_120FPS_HIGH_SPEED_3J1[][SIZE_OF_LUT] =
        BNS ratio = 1.0
        BDS       = ON */
 
-    /*  HD_120  4:3 (Single) */
+    /* FHD_120 16:9 (Single) */
+    { SIZE_RATIO_16_9,
+      1988      ,  1120     ,   /* [sensor ] *//* Sensor binning ratio = 2 */
+      1988      ,  1120     ,   /* [bns    ] */
+      1988      ,  1120     ,   /* [bcrop  ] */
+      1988      ,  1120     ,   /* [bds    ] */
+      1920      ,  1080     ,   /* [target ] */
+    },
+};
+
+static int VIDEO_SIZE_LUT_240FPS_HIGH_SPEED_3J1[][SIZE_OF_LUT] =
+{
+    /* Binning   = ON
+       BNS ratio = 1.0
+       BDS       = ON */
+
+    /* FHD_240 16:9 (Single) */
+    { SIZE_RATIO_16_9,
+      1988      ,  1120     ,   /* [sensor ] *//* Sensor binning ratio = 2 */
+      1988      ,  1120     ,   /* [bns    ] */
+      1988      ,  1120     ,   /* [bcrop  ] */
+      1988      ,  1120     ,   /* [bds    ] */
+      1920      ,  1080     ,   /* [target ] */
+    },
+};
+
+static int FAST_AE_STABLE_SIZE_LUT_3J1[][SIZE_OF_LUT] =
+{
+    /* Binning   = ON
+       BNS ratio = 4.0 / FPS = 120
+       BDS       = ON */
+
+    /* FAST_AE 4:3 (Single) */
     { SIZE_RATIO_4_3,
        912      ,  684      ,   /* [sensor ] *//* Sensor binning ratio = 4 */
        912      ,  684      ,   /* [bns    ] */
@@ -631,7 +663,10 @@ static int S5K3J1_AVAILABLE_VIDEO_LIST[][7] =
 
 static int S5K3J1_HIGH_SPEED_VIDEO_LIST[][SIZE_OF_RESOLUTION] =
 {
-    {  800,  600, 0, SIZE_RATIO_4_3},
+    { 1920, 1080, 240, SIZE_RATIO_16_9},
+    { 1920, 1080, 120, SIZE_RATIO_16_9},
+    { 1280,  720, 240, SIZE_RATIO_16_9},
+    { 1280,  720, 120, SIZE_RATIO_16_9},
 };
 
 static int S5K3J1_FPS_RANGE_LIST[][2] =
@@ -650,6 +685,9 @@ static int S5K3J1_HIGH_SPEED_VIDEO_FPS_RANGE_LIST[][2] =
     {  30000, 120000},
     {  60000, 120000},
     { 120000, 120000},
+    {  30000, 240000},
+    {  60000, 240000},
+    { 240000, 240000},
 };
 
 static camera_metadata_rational COLOR_MATRIX1_3J1[] =
