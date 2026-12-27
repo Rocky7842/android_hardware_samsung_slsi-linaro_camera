@@ -2845,11 +2845,11 @@ ExynosCameraSensorIMX320_3H1Base::ExynosCameraSensorIMX320_3H1Base(__unused int 
 
 ExynosCameraSensor3J1Base::ExynosCameraSensor3J1Base(__unused int sensorId) : ExynosCameraSensorInfoBase()
 {
-    maxSensorW = 3968;
+    maxSensorW = 3648;
     maxSensorH = 2736;
-    maxPreviewW = 3968;
+    maxPreviewW = 3648;
     maxPreviewH = 2736;
-    maxPictureW = 3968;
+    maxPictureW = 3648;
     maxPictureH = 2736;
     maxThumbnailW = 512;
     maxThumbnailH = 384;
