@@ -229,8 +229,8 @@ status_t ExynosCameraFrameReprocessingFactoryRemosaic::initPipes(void)
             bayerFormat = m_parameters->getBayerFormat(PIPE_3AG_REPROCESSING);
 
             /* set v4l2 buffer size */
-            tempRect.fullW = hwPictureW;
-            tempRect.fullH = hwPictureH;
+            tempRect.fullW = hwSensorW;
+            tempRect.fullH = hwSensorH;
             tempRect.colorFormat = bayerFormat;
 
             /* set v4l2 video node bytes per plane */
