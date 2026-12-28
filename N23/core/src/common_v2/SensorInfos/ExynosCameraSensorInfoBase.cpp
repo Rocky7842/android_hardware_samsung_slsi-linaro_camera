@@ -3020,7 +3020,7 @@ ExynosCameraSensor3J1Base::ExynosCameraSensor3J1Base(__unused int sensorId) : Ex
     /* Android Sensor Static Metadata */
     sensitivityRange[MIN] = 40;
     sensitivityRange[MAX] = 1250;
-    colorFilterArrangement = ANDROID_SENSOR_INFO_COLOR_FILTER_ARRANGEMENT_RGGB;
+    colorFilterArrangement = ANDROID_SENSOR_INFO_COLOR_FILTER_ARRANGEMENT_GRBG;
     exposureTimeRange[MIN] = 60000L;
     exposureTimeRange[MAX] = 100000000L;
     maxFrameDuration = 142857142L;
@@ -3029,7 +3029,7 @@ ExynosCameraSensor3J1Base::ExynosCameraSensor3J1Base(__unused int sensorId) : Ex
     whiteLevel = 1023;
     timestampSource = ANDROID_SENSOR_INFO_TIMESTAMP_SOURCE_REALTIME;
     referenceIlluminant1 = ANDROID_SENSOR_REFERENCE_ILLUMINANT1_D65;
-    referenceIlluminant2 = ANDROID_SENSOR_REFERENCE_ILLUMINANT1_DAYLIGHT;
+    referenceIlluminant2 = ANDROID_SENSOR_REFERENCE_ILLUMINANT1_STANDARD_A;
     blackLevelPattern[R] = 0;
     blackLevelPattern[GR] = 0;
     blackLevelPattern[GB] = 0;
@@ -3041,6 +3041,10 @@ ExynosCameraSensor3J1Base::ExynosCameraSensor3J1Base(__unused int sensorId) : Ex
     profileHueSatMapDimensions[VALUE] = 1;
     testPatternModes = AVAILABLE_TEST_PATTERN_MODES;
     testPatternModesLength = ARRAY_LENGTH(AVAILABLE_TEST_PATTERN_MODES);
+    colorTransformMatrix1 = COLOR_MATRIX1_3J1;
+    colorTransformMatrix2 = COLOR_MATRIX2_3J1;
+    forwardMatrix1 = FORWARD_MATRIX1_3J1;
+    forwardMatrix2 = FORWARD_MATRIX2_3J1;
 
     /* Android Statistics Static Metadata */
     faceDetectModes = AVAILABLE_FACE_DETECT_MODES;
