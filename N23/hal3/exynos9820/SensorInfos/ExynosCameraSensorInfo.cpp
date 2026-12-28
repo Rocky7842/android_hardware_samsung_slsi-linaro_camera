@@ -400,6 +400,7 @@ ExynosCameraSensor2L4::ExynosCameraSensor2L4(int serviceCameraId, int sensorId) 
 ExynosCameraSensor3P9::ExynosCameraSensor3P9(int sensorId) : ExynosCameraSensor3P9Base(sensorId)
 {
     /* Use ExynosCameraSensor3P9Base Constructor */
+    supportedCapabilities |= CAPABILITIES_RAW;
     /* ultra wide */
     setLensInfo(this, 2.2f, 1.8f, 13, 4.608f, 3.456f);
 #ifdef USE_BEYONDLTE_LENSES
