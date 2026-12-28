@@ -743,6 +743,22 @@ status_t ExynosCameraParameters::m_getPictureSizeList(int *sizeList)
         return INVALID_OPERATION;
     }
 
+    bool isRemosaic = false;
+#ifdef SUPPORT_REMOSAIC_CAPTURE
+    isRemosaic = m_configurations->getMode(CONFIGURATION_REMOSAIC_CAPTURE_MODE);
+#endif
+    if (isRemosaic == false && m_cameraInfo.pictureSizeRatioId != m_cameraInfo.yuvSizeRatioId) {
+        uint32_t hwSensorW = 0, hwSensorH = 0;
+        getSize(HW_INFO_HW_SENSOR_SIZE, &hwSensorW, &hwSensorH);
+        if (hwSensorW > 0 && hwSensorH > 0
+            && (tempSizeList[SENSOR_W] != (int)hwSensorW || tempSizeList[SENSOR_H] != (int)hwSensorH)) {
+            int sensorRatioIndex = -1;
+            if (m_getSizeListIndex(pictureSizelist, pictureSizelistMax, m_cameraInfo.yuvSizeRatioId, &sensorRatioIndex) == NO_ERROR) {
+                tempSizeList = pictureSizelist[sensorRatioIndex];
+            }
+        }
+    }
+
     for (int i = 0; i < SIZE_LUT_INDEX_END; i++)
         sizeList[i] = tempSizeList[i];
 
