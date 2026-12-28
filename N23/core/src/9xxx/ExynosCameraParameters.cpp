@@ -425,6 +425,7 @@ status_t ExynosCameraParameters::initYuvSizes() {
 status_t ExynosCameraParameters::resetYuvSizeRatioId(void)
 {
     m_cameraInfo.yuvSizeRatioId = m_staticInfo->sensorArrayRatio;
+    m_cameraInfo.yuvSizeLutIndex = -1;
 
     return NO_ERROR;
 }

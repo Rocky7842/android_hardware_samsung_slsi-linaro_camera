@@ -7998,6 +7998,17 @@ status_t ExynosCamera::configureStreams(camera3_stream_configuration *stream_lis
 
     m_parameters[m_cameraId]->updateBinningScaleRatio();
 
+    if (m_streamManager->findStream(HAL_STREAM_ID_RAW) == true
+        || m_streamManager->findStream(HAL_STREAM_ID_RAW_PHYSICAL) == true) {
+        m_parameters[m_cameraId]->resetYuvSizeRatioId();
+        m_configurations->setYuvSizeRatioId(m_parameters[m_cameraId]->getYuvSizeRatioId());
+        for (int slave_idx = 1; slave_idx < m_camIdInfo.numOfSensors; slave_idx++) {
+            if (m_parameters[m_camIdInfo.cameraId[slave_idx]] != NULL) {
+                m_parameters[m_camIdInfo.cameraId[slave_idx]]->resetYuvSizeRatioId();
+            }
+        }
+    }
+
     /* assume that Stall stream and jpeg stream have the same size */
     if (m_streamManager->findStream(HAL_STREAM_ID_JPEG) == false
         && m_streamManager->findStream(HAL_STREAM_ID_CALLBACK_STALL) == true) {
